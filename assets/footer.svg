@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="120" viewBox="0 0 1000 120" role="img" aria-labelledby="footer-title">
+  <title id="footer-title">Milind Bathla — Turning Ideas into Intelligent Systems</title>
+  <desc>Profile footer for Milind Bathla, Undergraduate at IIT Kanpur.</desc>
+  <defs>
+    
+    <linearGradient id="footer-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B1F"/>
+      <stop offset="55%" stop-color="#0B132E"/>
+      <stop offset="100%" stop-color="#101B3D"/>
+    </linearGradient>
+    <linearGradient id="footer-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#B8A5F5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="footer-auroraBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2448A8" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#82B1FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="footer-auroraLav" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B8A5F5" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#2448A8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="footer-bokehSoft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#B8A5F5" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="footer-dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.85" fill="#82B1FF" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="footer-textGlow" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="footer-softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="footer-cardClip">
+      <rect x="1" y="1" width="998" height="118" rx="18"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+    
+    
+    @keyframes footer-auroraA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -14px) scale(1.06); }
+    }
+    @keyframes footer-auroraB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-22px, 16px) scale(1.08); }
+    }
+    @keyframes footer-twinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.85); }
+      50% { opacity: 0.88; transform: scale(1.18); }
+    }
+    @keyframes footer-bokehFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-8px); opacity: 0.65; }
+    }
+    .footer-aurora-a { animation: footer-auroraA 16s ease-in-out infinite; transform-origin: center; }
+    .footer-aurora-b { animation: footer-auroraB 19s ease-in-out infinite; transform-origin: center; }
+    .footer-star { animation: footer-twinkle 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .footer-bokeh { animation: footer-bokehFloat 11s ease-in-out infinite; }
+    
+    @keyframes footer-shimmer {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .footer-tagline { animation: footer-shimmer 5s ease-in-out infinite; }
+    
+  </style>
+
+  
+    <rect x="1" y="1" width="998" height="118" rx="18" fill="url(#footer-bgGrad)"/>
+    <g clip-path="url(#footer-cardClip)">
+      <ellipse class="footer-aurora-a" cx="220.0" cy="28.8" rx="380" ry="62" fill="url(#footer-auroraBlue)"/>
+      <ellipse class="footer-aurora-b" cx="800.0" cy="86.4" rx="340" ry="58" fill="url(#footer-auroraLav)"/>
+      <rect x="0" y="0" width="1000" height="120" fill="url(#footer-dotGrid)"/>
+      <circle class="footer-bokeh" cx="851.1" cy="73.7" r="18" fill="url(#footer-bokehSoft)" style="animation-delay:0.0s"/><circle class="footer-bokeh" cx="62.0" cy="86.5" r="28" fill="url(#footer-bokehSoft)" style="animation-delay:1.3s"/><circle class="footer-bokeh" cx="193.0" cy="39.3" r="38" fill="url(#footer-bokehSoft)" style="animation-delay:2.6s"/><circle class="footer-bokeh" cx="323.9" cy="52.1" r="48" fill="url(#footer-bokehSoft)" style="animation-delay:3.9s"/>
+      <circle class="footer-star" cx="283.0" cy="98.6" r="1.08" fill="#B8A5F5" style="animation-delay:3.3s"/><circle class="footer-star" cx="320.6" cy="21.2" r="1.92" fill="#F0EEFF" style="animation-delay:3.77s"/><circle class="footer-star" cx="358.2" cy="23.8" r="1.36" fill="#82B1FF" style="animation-delay:0.24s"/><circle class="footer-star" cx="395.9" cy="26.4" r="0.80" fill="#B8A5F5" style="animation-delay:0.71s"/><circle class="footer-star" cx="433.5" cy="29.0" r="1.64" fill="#82B1FF" style="animation-delay:1.18s"/><circle class="footer-star" cx="471.2" cy="31.6" r="1.08" fill="#F0EEFF" style="animation-delay:1.65s"/><circle class="footer-star" cx="508.8" cy="34.3" r="1.92" fill="#B8A5F5" style="animation-delay:2.12s"/><circle class="footer-star" cx="546.4" cy="36.9" r="1.36" fill="#F0EEFF" style="animation-delay:2.59s"/><circle class="footer-star" cx="584.1" cy="39.5" r="0.80" fill="#82B1FF" style="animation-delay:3.06s"/><circle class="footer-star" cx="621.7" cy="42.1" r="1.64" fill="#B8A5F5" style="animation-delay:3.53s"/><circle class="footer-star" cx="659.3" cy="44.7" r="1.08" fill="#82B1FF" style="animation-delay:0.0s"/><circle class="footer-star" cx="697.0" cy="47.3" r="1.92" fill="#F0EEFF" style="animation-delay:0.47s"/><circle class="footer-star" cx="734.6" cy="49.9" r="1.36" fill="#B8A5F5" style="animation-delay:0.94s"/><circle class="footer-star" cx="772.3" cy="52.5" r="0.80" fill="#F0EEFF" style="animation-delay:1.41s"/><circle class="footer-star" cx="809.9" cy="55.2" r="1.64" fill="#82B1FF" style="animation-delay:1.88s"/><circle class="footer-star" cx="847.5" cy="57.8" r="1.08" fill="#B8A5F5" style="animation-delay:2.35s"/>
+    </g>
+    <rect x="1" y="1" width="998" height="118" rx="18" fill="none" stroke="url(#footer-borderGrad)" stroke-width="1.25"/>
+    
+
+  <text class="footer-tagline" x="500" y="48" text-anchor="middle" fill="#F0EEFF" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0.4" filter="url(#footer-textGlow)">Turning Ideas into Intelligent Systems</text>
+  <text x="500" y="72" text-anchor="middle" fill="#B8A5F5" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Milind Bathla · Undergraduate at IIT Kanpur</text>
+  <text x="500" y="94" text-anchor="middle" fill="#A5AEC8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="10.5">Generated locally &amp; via GitHub Actions · Snapshot UTC 2026-12-07</text>
+</svg>

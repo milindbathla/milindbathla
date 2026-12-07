@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="76" viewBox="0 0 1000 76" role="img" aria-labelledby="hdrConnect-title">
+  <title id="hdrConnect-title">Connect With Me</title>
+  <desc>Open to building intelligent systems, agentic AI workflows, and collaborations</desc>
+  <defs>
+    
+    <linearGradient id="hdrConnect-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B1F"/>
+      <stop offset="55%" stop-color="#0B132E"/>
+      <stop offset="100%" stop-color="#101B3D"/>
+    </linearGradient>
+    <linearGradient id="hdrConnect-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#B8A5F5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="hdrConnect-auroraBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2448A8" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#82B1FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hdrConnect-auroraLav" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B8A5F5" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#2448A8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hdrConnect-bokehSoft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#B8A5F5" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hdrConnect-dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.85" fill="#82B1FF" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="hdrConnect-textGlow" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="hdrConnect-softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="hdrConnect-cardClip">
+      <rect x="1" y="1" width="998" height="74" rx="18"/>
+    </clipPath>
+    
+    <linearGradient id="hdrConnect-accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#B8A5F5" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hdrConnect-pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F0EEFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    
+    
+    @keyframes hdrConnect-auroraA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -14px) scale(1.06); }
+    }
+    @keyframes hdrConnect-auroraB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-22px, 16px) scale(1.08); }
+    }
+    @keyframes hdrConnect-twinkle {
+      0%, 100% { opacity: 0.22; transform: scale(0.85); }
+      50% { opacity: 0.88; transform: scale(1.18); }
+    }
+    @keyframes hdrConnect-bokehFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-8px); opacity: 0.65; }
+    }
+    .hdrConnect-aurora-a { animation: hdrConnect-auroraA 16s ease-in-out infinite; transform-origin: center; }
+    .hdrConnect-aurora-b { animation: hdrConnect-auroraB 19s ease-in-out infinite; transform-origin: center; }
+    .hdrConnect-star { animation: hdrConnect-twinkle 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .hdrConnect-bokeh { animation: hdrConnect-bokehFloat 11s ease-in-out infinite; }
+    
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes lineSweep {
+      0% { transform: translateX(-180px); opacity: 0; }
+      30% { opacity: 0.9; }
+      70% { opacity: 0.9; }
+      100% { transform: translateX(480px); opacity: 0; }
+    }
+    .hdrConnect-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 3.4s ease-in-out infinite;
+    }
+    .hdrConnect-sweep {
+      animation: lineSweep 5.5s ease-in-out infinite;
+    }
+    
+  </style>
+
+  
+    <rect x="1" y="1" width="998" height="74" rx="18" fill="url(#hdrConnect-bgGrad)"/>
+    <g clip-path="url(#hdrConnect-cardClip)">
+      <ellipse class="hdrConnect-aurora-a" cx="220.0" cy="18.2" rx="380" ry="40" fill="url(#hdrConnect-auroraBlue)"/>
+      <ellipse class="hdrConnect-aurora-b" cx="800.0" cy="54.7" rx="340" ry="36" fill="url(#hdrConnect-auroraLav)"/>
+      <rect x="0" y="0" width="1000" height="76" fill="url(#hdrConnect-dotGrid)"/>
+      <circle class="hdrConnect-bokeh" cx="660.8" cy="31.7" r="18" fill="url(#hdrConnect-bokehSoft)" style="animation-delay:0.0s"/><circle class="hdrConnect-bokeh" cx="791.7" cy="35.1" r="28" fill="url(#hdrConnect-bokehSoft)" style="animation-delay:1.3s"/><circle class="hdrConnect-bokeh" cx="922.6" cy="38.5" r="38" fill="url(#hdrConnect-bokehSoft)" style="animation-delay:2.6s"/>
+      <circle class="hdrConnect-star" cx="147.6" cy="39.2" r="1.64" fill="#B8A5F5" style="animation-delay:0.9s"/><circle class="hdrConnect-star" cx="185.2" cy="40.4" r="1.08" fill="#F0EEFF" style="animation-delay:1.37s"/><circle class="hdrConnect-star" cx="222.9" cy="41.6" r="1.92" fill="#82B1FF" style="animation-delay:1.84s"/><circle class="hdrConnect-star" cx="260.5" cy="42.8" r="1.36" fill="#B8A5F5" style="animation-delay:2.31s"/><circle class="hdrConnect-star" cx="298.1" cy="43.9" r="0.80" fill="#82B1FF" style="animation-delay:2.78s"/><circle class="hdrConnect-star" cx="335.8" cy="45.1" r="1.64" fill="#F0EEFF" style="animation-delay:3.25s"/><circle class="hdrConnect-star" cx="373.4" cy="46.3" r="1.08" fill="#B8A5F5" style="animation-delay:3.72s"/><circle class="hdrConnect-star" cx="411.1" cy="47.5" r="1.92" fill="#F0EEFF" style="animation-delay:0.19s"/><circle class="hdrConnect-star" cx="448.7" cy="48.6" r="1.36" fill="#82B1FF" style="animation-delay:0.66s"/><circle class="hdrConnect-star" cx="486.3" cy="49.8" r="0.80" fill="#B8A5F5" style="animation-delay:1.13s"/>
+    </g>
+    <rect x="1" y="1" width="998" height="74" rx="18" fill="none" stroke="url(#hdrConnect-borderGrad)" stroke-width="1.25"/>
+    
+
+  <circle class="hdrConnect-pulse" cx="42" cy="38" r="7" fill="#B8A5F5" fill-opacity="0.24"/>
+  <circle cx="42" cy="38" r="3.8" fill="#82B1FF"/>
+  <text x="62" y="36" fill="#F0EEFF" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="0.4" filter="url(#hdrConnect-textGlow)">Connect With Me</text>
+  <text x="62" y="55" fill="#A5AEC8" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif" font-size="12">Open to building intelligent systems, agentic AI workflows, and collaborations</text>
+
+  <g clip-path="url(#hdrConnect-cardClip)">
+    <line x1="420" y1="38" x2="964" y2="38" stroke="url(#hdrConnect-accentLine)" stroke-width="1.5"/>
+    <rect class="hdrConnect-sweep" x="420" y="37" width="110" height="2.2" rx="1" fill="url(#hdrConnect-pulseBeam)"/>
+  </g>
+</svg>

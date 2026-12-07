@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="28" viewBox="0 0 1000 28" role="img" aria-labelledby="div-title">
+  <title id="div-title">Section Divider</title>
+  <defs>
+    <linearGradient id="div-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2448A8" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#82B1FF" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#B8A5F5" stop-opacity="0.75"/>
+      <stop offset="75%" stop-color="#82B1FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#2448A8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="div-orb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F0EEFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#B8A5F5" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="div-clip">
+      <rect x="40" y="0" width="920" height="28"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes div-travel {
+      0% { transform: translateX(-180px); opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { transform: translateX(980px); opacity: 0; }
+    }
+    @keyframes div-glow {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .div-beam { animation: div-travel 5.2s ease-in-out infinite; }
+    .div-node { animation: div-glow 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+  <rect x="40" y="13.2" width="920" height="1.6" rx="0.8" fill="url(#div-line)"/>
+  <g clip-path="url(#div-clip)">
+    <rect class="div-beam" x="40" y="12.6" width="120" height="2.8" rx="1.4" fill="url(#div-orb)"/>
+  </g>
+  <circle class="div-node" cx="500" cy="14" r="3.4" fill="#B8A5F5"/>
+  <circle cx="484" cy="14" r="1.8" fill="#82B1FF" opacity="0.7"/>
+  <circle cx="516" cy="14" r="1.8" fill="#82B1FF" opacity="0.7"/>
+</svg>
