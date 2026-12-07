@@ -1,6 +1,6 @@
 {
   "username": "milindbathla",
-  "fetched_at": "2026-12-07T23:42:36Z",
+  "fetched_at": "2026-12-07T23:55:55Z",
   "date_utc": "2026-12-07",
   "api_mode": "graphql",
   "auth_mode": "token",
@@ -8,9 +8,9 @@
     "total_stars": 0,
     "total_forks": 29,
     "followers": 0,
-    "contributions_last_year": 84,
-    "public_repos_total": 11,
-    "own_public_repos": 10,
+    "contributions_last_year": 83,
+    "public_repos_total": 12,
+    "own_public_repos": 11,
     "scope_note": "Stars, forks & languages cover own public non-fork repos; Public Repos shows total public (own non-fork count in sublabel)."
   },
   "featured_repos": [
@@ -24,6 +24,17 @@
       "forks": 29,
       "updated_at": "2026-12-04T22:15:22Z",
       "updated_date": "2026-12-04"
+    },
+    {
+      "name": "milindbathla",
+      "url": "https://github.com/milindbathla/milindbathla",
+      "description": "Animated GitHub profile README for Milind Bathla",
+      "description_source": "github_description",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-12-07T23:55:31Z",
+      "updated_date": "2026-12-07"
     },
     {
       "name": "LeetForge",
@@ -46,17 +57,6 @@
       "forks": 0,
       "updated_at": "2026-10-26T16:47:13Z",
       "updated_date": "2026-10-26"
-    },
-    {
-      "name": "Vendo",
-      "url": "https://github.com/milindbathla/Vendo",
-      "description": "Vendo is an autonomous operating and decision-making system designed for Indian micro...",
-      "description_source": "readme",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "updated_at": "2026-10-23T06:56:38Z",
-      "updated_date": "2026-10-23"
     }
   ],
   "all_own_public_repos": [
@@ -66,6 +66,13 @@
       "forks": 29,
       "updated_at": "2026-12-04T22:15:22Z",
       "language": "Jupyter Notebook"
+    },
+    {
+      "name": "milindbathla",
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-12-07T23:55:31Z",
+      "language": "Python"
     },
     {
       "name": "LeetForge",
@@ -254,7 +261,7 @@
         },
         {
           "date": "2026-12-07",
-          "count": 1
+          "count": 21
         }
       ]
     },
@@ -387,11 +394,11 @@
     "languages_by_bytes": [
       {
         "name": "HTML",
-        "bytes": 8154220
+        "bytes": 8157653
       },
       {
         "name": "Python",
-        "bytes": 2762270
+        "bytes": 2909323
       },
       {
         "name": "Jupyter Notebook",
