@@ -284,7 +284,7 @@ def build_hero_svg(config: ProfileConfig) -> str:
 
   <!-- Left column factual developer identity -->
   <g>
-    <text x="48" y="{handle_y:.1f}" fill="{theme.soft_blue}" font-family="{xml_escape(FONT_MONO)}" font-size="13" font-weight="500">@{xml_escape(config.username)}</text>
+    <text x="48" y="{handle_y:.1f}" fill="{theme.soft_blue}" font-family="{xml_escape(FONT_MONO)}" font-size="13" font-weight="500">Hi, I am</text>
     {"".join(name_svg_lines)}
     {"".join(edu_svg_lines)}
     <line x1="48" y1="{sep_y:.1f}" x2="176" y2="{sep_y:.1f}" stroke="{theme.border_subtle}" stroke-width="1"/>
