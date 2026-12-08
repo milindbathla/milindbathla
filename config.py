@@ -24,36 +24,38 @@ HISTORY_PATH = DATA_DIR / "history.json"
 
 @dataclass(frozen=True)
 class ThemePalette:
-    """Deep Blue and Lavender colour palette."""
+    """Minimal GitHub-aligned dark navy, deep blue, and muted lavender palette."""
 
-    bg_primary: str = "#070B1F"
-    bg_secondary: str = "#101B3D"
-    bg_card: str = "#0C1430"
-    bg_card_elevated: str = "#131E44"
+    bg_primary: str = "#0D1117"
+    bg_secondary: str = "#0F1629"
+    bg_card: str = "#111827"
+    bg_card_elevated: str = "#161F33"
     deep_blue: str = "#2448A8"
     lavender: str = "#B8A5F5"
     soft_blue: str = "#82B1FF"
     text_primary: str = "#F0EEFF"
-    text_secondary: str = "#A5AEC8"
-    border_subtle: str = "#2C438A"
-    # Colour-blind-safe 3-colour chart palette harmonized with Deep Blue & Lavender
-    chart_colors: tuple[str, str, str] = ("#82B1FF", "#B8A5F5", "#5CE1E6")
+    text_secondary: str = "#9BA5BE"
+    border_subtle: str = "#24304D"
+    # Muted, colorblind-safe chart palette aligned with Deep Blue & Lavender
+    chart_colors: tuple[str, str, str, str] = ("#82B1FF", "#B8A5F5", "#56B6C2", "#536895")
 
 
 @dataclass(frozen=True)
 class ProfileConfig:
-    """User-supplied profile metadata (source of truth)."""
+    """Factual user-supplied profile metadata."""
 
     name: str = "Milind Bathla"
     username: str = "milindbathla"
-    role_line: str = "Software Developer & Agentic AI Enthusiast"
-    id_role_line: str = "Software Developer"
-    extra_line: str = "Undergraduate at IIT Kanpur"
-    tagline: str = "Turning Ideas into Intelligent Systems"
+    education_line: str = "Mechanical Engineering Undergraduate, IIT Kanpur"
+    about_summary: str = (
+        "I'm a Mechanical Engineering undergraduate at IIT Kanpur interested in "
+        "software engineering, agentic AI and system design."
+    )
+    interests_line: str = "Software Engineering, Agentic AI, System Design"
     phrases: tuple[str, str, str] = (
-        "Building Intelligent Systems",
-        "Exploring Agentic AI",
-        "Engineering Scalable Solutions",
+        "Software Engineering",
+        "Agentic AI",
+        "System Design",
     )
     github_url: str = "https://github.com/milindbathla"
     linkedin_url: str = "https://www.linkedin.com/in/milind-bathla-613045398/"
@@ -68,20 +70,21 @@ class ProfileConfig:
 def load_profile_config() -> ProfileConfig:
     """Load profile config, respecting optional layout-testing env overrides."""
     name = os.environ.get("PROFILE_NAME_OVERRIDE", "").strip() or "Milind Bathla"
-    role = (
-        os.environ.get("PROFILE_ROLE_OVERRIDE", "").strip()
-        or "Software Developer & Agentic AI Enthusiast"
+    education = (
+        os.environ.get("PROFILE_EDUCATION_OVERRIDE", "").strip()
+        or "Mechanical Engineering Undergraduate, IIT Kanpur"
     )
-    id_role = (
-        os.environ.get("PROFILE_ID_ROLE_OVERRIDE", "").strip() or "Software Developer"
+    interests = (
+        os.environ.get("PROFILE_INTERESTS_OVERRIDE", "").strip()
+        or "Software Engineering, Agentic AI, System Design"
     )
-    return ProfileConfig(name=name, role_line=role, id_role_line=id_role)
+    return ProfileConfig(
+        name=name,
+        education_line=education,
+        interests_line=interests,
+    )
 
 
 SECTION_WIDTH = 1000
-HERO_HEIGHT = 480
-ABOUT_HEIGHT = 540
-STATS_HEIGHT = 680
-HEADER_HEIGHT = 76
-DIVIDER_HEIGHT = 28
-FOOTER_HEIGHT = 120
+HERO_HEIGHT = 450
+STATS_HEIGHT = 360

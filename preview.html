@@ -12,58 +12,81 @@
       background: #0d1117;
       color: #e6edf3;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
     }
     .gh-shell {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       border: 1px solid #30363d;
-      border-radius: 12px;
+      border-radius: 6px;
       background: #0d1117;
-      padding: 24px;
+      padding: 24px 32px 32px;
     }
     .gh-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       color: #8b949e;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
       border-bottom: 1px solid #21262d;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
     }
     .section-img {
       width: 100%;
       max-width: 1000px;
       height: auto;
       display: block;
+      margin: 0 auto;
     }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin: 10px 0 8px;
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #e6edf3;
+      padding-bottom: 6px;
+      margin: 28px 0 14px;
+      border-bottom: 1px solid #21262d;
     }
-    .badges a {
-      display: inline-block;
-      line-height: 0;
+    p {
+      margin: 0 0 14px;
+      color: #c9d1d9;
+      font-size: 15px;
+    }
+    a {
+      color: #82b1ff;
       text-decoration: none;
     }
-    .badges img {
-      height: 38px;
-      width: auto;
-      display: block;
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: #161b22;
+      border: 1px solid #26304a;
+      color: #b8a5f5;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    ul.projects {
+      margin: 0 0 8px;
+      padding-left: 20px;
+    }
+    ul.projects li {
+      margin-bottom: 12px;
+    }
+    ul.projects li p {
+      margin: 0;
+    }
+    .contact-row {
+      font-size: 15px;
+      color: #8b949e;
+      margin-top: 6px;
     }
     @media (max-width: 600px) {
       body { padding: 12px 6px 32px; }
-      .gh-shell { padding: 12px; border-radius: 8px; }
+      .gh-shell { padding: 14px 16px 20px; }
     }
   </style>
 </head>
@@ -71,25 +94,27 @@
   <main class="gh-shell">
     <div class="gh-bar">
       <span>milindbathla / README.md</span>
-      <span>Local Static Preview (Zero JS)</span>
+      <span>Local Preview</span>
     </div>
-    <div class="stack">
-      <img class="section-img" src="assets/hero.svg" alt="Milind Bathla — Software Developer &amp; Agentic AI Enthusiast animated hero card" />
-      <img class="section-img" src="assets/divider.svg" alt="" />
-      <img class="section-img" src="assets/header-about.svg" alt="About Me and Featured Projects section header" />
-      <img class="section-img" src="assets/about.svg" alt="Personalised developer ID card for Milind Bathla and featured public GitHub repositories" />
-      <img class="section-img" src="assets/divider.svg" alt="" />
-      <img class="section-img" src="assets/header-stats.svg" alt="GitHub Statistics and Analytics section header" />
-      <img class="section-img" src="assets/stats.svg" alt="GitHub statistics dashboard for @milindbathla" />
-      <img class="section-img" src="assets/divider.svg" alt="" />
-      <img class="section-img" src="assets/header-connect.svg" alt="Connect With Me section header" />
-      <div class="badges">
-        <a href="https://github.com/milindbathla" target="_blank" rel="noopener"><img src="assets/badge-github.svg" alt="GitHub — @milindbathla" /></a>
-        <a href="https://www.linkedin.com/in/milind-bathla-613045398/" target="_blank" rel="noopener"><img src="assets/badge-linkedin.svg" alt="LinkedIn — Milind Bathla" /></a>
-        <a href="mailto:milindbathla25@iitk.ac.in"><img src="assets/badge-email.svg" alt="Email — milindbathla25@iitk.ac.in" /></a>
-      </div>
-      <img class="section-img" src="assets/footer.svg" alt="Milind Bathla profile footer" />
-    </div>
+    <img class="section-img" src="assets/hero.svg" alt="Milind Bathla — Mechanical Engineering Undergraduate, IIT Kanpur" />
+
+    <h2>About</h2>
+    <p>I&#x27;m a Mechanical Engineering undergraduate at IIT Kanpur interested in software engineering, agentic AI and system design.</p>
+
+    <h2>Featured Projects</h2>
+    <ul class="projects">
+      <li><p><a href="https://github.com/milindbathla/LeetForge" target="_blank" rel="noopener"><strong>LeetForge</strong></a> &mdash; <code>C++17 · TypeScript · Python · FastAPI · LangGraph</code><br />LeetForge is an agentic AI-powered algorithmic problem-solving platform designed to retrieve LeetCode problems, generate both brute-force and optimized C++17 solutions, validate them against evidence-based test cases through an isolated execution environment, attempt self-repair upon failure, and present clear complexity and verification diagnostics.</p></li><li><p><a href="https://github.com/milindbathla/Vendo" target="_blank" rel="noopener"><strong>Vendo</strong></a> &mdash; <code>Python · FastAPI · FastMCP · MCP · SSE</code><br />Vendo is an autonomous operating and decision-making system designed for Indian micro, small, and medium businesses.</p></li><li><p><a href="https://github.com/milindbathla/SEFER-SWE-ASSIGNMENT" target="_blank" rel="noopener"><strong>SEFER-SWE-ASSIGNMENT</strong></a> &mdash; <code>TypeScript · React · Express · WASM OCR · XSD</code><br />Accepts shipment documents; extracts the relevant values with evidence from text-layer PDFs and, by local OCR, from scanned PDFs; reconciles the documents and flags missing, conflicting and uncertain values; generates NetCHB entry XML using only elements from NetCHB&#x27;s published schema; validates it locally and shows missing information and next steps.</p></li><li><p><a href="https://github.com/milindbathla/MarketXray" target="_blank" rel="noopener"><strong>MarketXray</strong></a> &mdash; <code>Rust · TypeScript · React · C++</code><br />Combines a React + TypeScript + Vite dashboard with a C++ analytics engine and Rust shared-memory ingestor.</p></li>
+    </ul>
+
+    <h2>GitHub Activity</h2>
+    <img class="section-img" src="assets/stats.svg" alt="GitHub statistics for @milindbathla" />
+
+    <h2>Contact</h2>
+    <p class="contact-row">
+      <a href="https://github.com/milindbathla" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/milind-bathla-613045398/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="mailto:milindbathla25@iitk.ac.in">milindbathla25@iitk.ac.in</a>
+    </p>
   </main>
 </body>
 </html>

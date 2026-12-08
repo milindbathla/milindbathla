@@ -1,4 +1,4 @@
-"""Fetch real GitHub profile statistics, repositories, languages, and historical snapshots.
+"""Fetch real GitHub profile statistics, substance-ranked projects, languages, and snapshots.
 
 Prefers the GitHub GraphQL API using GITHUB_TOKEN, GH_TOKEN, or `gh auth token`.
 Falls back gracefully to the public GitHub REST API when unauthenticated.
@@ -13,7 +13,6 @@ import os
 import re
 import subprocess
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Any
 
 import requests
@@ -22,6 +21,58 @@ from config import DATA_DIR, GITHUB_STATS_PATH, HISTORY_PATH
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 REST_BASE = "https://api.github.com"
+
+# Factual technology markers checked strictly against each repository's real README & language bytes
+KNOWN_TECH_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("C++20", r"\bc\+\+20\b"),
+    ("C++17", r"\bc\+\+17\b"),
+    ("Rust", r"\brust\b|cargo\.toml"),
+    ("TypeScript", r"\btypescript\b"),
+    ("Python", r"\bpython\b"),
+    ("FastAPI", r"\bfastapi\b"),
+    ("LangGraph", r"\blanggraph\b"),
+    ("LangChain", r"\blangchain\b"),
+    ("FastMCP", r"\bfastmcp\b"),
+    ("MCP", r"\bmodel context protocol\b|\bmcp\b"),
+    ("React", r"\breact\b"),
+    ("Express", r"\bexpress\b"),
+    ("WebSockets", r"\bwebsocket"),
+    ("SSE", r"\bsse\b|server-sent events"),
+    ("SQLite", r"\bsqlite\b"),
+    ("WASM OCR", r"\bocr\b.*\bwebassembly\b|\bwebassembly\b.*\bocr\b|\blocal ocr\b"),
+    ("XSD", r"\bxsd\b"),
+    ("CMake", r"\bcmake\b"),
+    ("Streamlit", r"\bstreamlit\b"),
+)
+
+SYSTEM_ENGINEERING_SIGNALS: tuple[str, ...] = (
+    "fastapi",
+    "langgraph",
+    "langchain",
+    "fastmcp",
+    "model context protocol",
+    "shared-memory",
+    "websocket",
+    "express",
+    "react",
+    "cmake",
+    "rust",
+    "c++17",
+    "c++20",
+    "sqlite",
+    "xsd",
+    "ocr",
+    "sandbox",
+    "pytest",
+    "vitest",
+    "sse",
+)
+
+COURSEWORK_OR_META_REPOS = frozenset({
+    "plot-theory",
+    "bcs-recruitment-tasks",
+    "cerebral_cinema_summerproject",
+})
 
 
 def _get_token() -> tuple[str | None, str]:
@@ -108,111 +159,38 @@ def _rest_paginated(url: str, headers: dict[str, str]) -> list[Any]:
 
 
 def _clean_markdown_line(text: str) -> str:
-    # Strip markdown links [label](url) -> label
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
-    # Strip inline HTML tags and markdown emphasis/code
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"[`*_~]+", "", text)
+    # Strip emoji/pictograph noise
+    text = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]+", "", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
-def _truncate_one_line(text: str, max_len: int = 92) -> str:
+def _truncate_sentence(text: str, max_len: int = 360) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) <= max_len:
         return text
     cut = text[: max_len - 1]
-    if " " in cut:
+    if ";" in cut and cut.rfind(";") > len(cut) * 0.45:
+        cut = cut.rsplit(";", 1)[0]
+    elif "," in cut and cut.rfind(",") > len(cut) * 0.60:
+        cut = cut.rsplit(",", 1)[0]
+    elif " " in cut:
         cut = cut.rsplit(" ", 1)[0]
-    return cut.rstrip(" ,;:-") + "..."
+    return cut.rstrip(" ,;:-") + "."
 
 
-def _extract_readme_summary(md_text: str, repo_name: str) -> str | None:
-    """Extract a concise factual one-line summary from a repository README."""
-    lines = md_text.splitlines()
-    in_code = False
-    current_section = ""
-    candidates: list[tuple[int, str]] = []  # (priority, text)
-
-    preferred_sections = ("overview", "solution", "about", "summary", "description", "executive summary")
-    para_buf: list[str] = []
-
-    def flush_para(is_quote: bool = False) -> None:
-        if not para_buf:
-            return
-        raw = " ".join(para_buf)
-        para_buf.clear()
-        cleaned = _clean_markdown_line(raw)
-        if len(cleaned) < 20:
-            return
-        # Skip pure badge/TOC/attribution fluff
-        low = cleaned.lower()
-        if low.startswith("table of contents") or low.startswith("built for ") or low.startswith("phase "):
-            return
-        # Take first complete sentence if clear
-        first_sent = re.split(r"(?<=[.!?])\s+", cleaned, maxsplit=1)[0]
-        sentence = first_sent if len(first_sent) >= 24 else cleaned
-        prio = 3
-        if repo_name.lower() in sentence.lower():
-            prio = 0
-        elif any(sec in current_section for sec in preferred_sections):
-            prio = 1
-        elif is_quote:
-            prio = 2
-        candidates.append((prio, sentence))
-
-    for line in lines:
-        s = line.strip()
-        if s.startswith("```"):
-            flush_para()
-            in_code = not in_code
-            continue
-        if in_code:
-            continue
-        if not s or s.startswith("---") or s.startswith("==="):
-            flush_para()
-            continue
-        if s.startswith("#"):
-            flush_para()
-            current_section = _clean_markdown_line(s.lstrip("#")).lower()
-            continue
-        # Skip badge lines, HTML blocks, list items / TOC links, tables
-        if (
-            s.startswith("[![")
-            or s.startswith("![")
-            or s.startswith("<")
-            or s.startswith("- ")
-            or s.startswith("* ")
-            or re.match(r"^\d+\.\s", s)
-            or s.startswith("|")
-        ):
-            flush_para()
-            continue
-        if s.startswith(">"):
-            flush_para()
-            qtxt = _clean_markdown_line(s.lstrip("> "))
-            if len(qtxt) >= 25 and not qtxt.lower().startswith("built for"):
-                # Avoid tiny mottos like "Forge. Test. Refine."
-                if len(qtxt.split()) >= 5:
-                    candidates.append((2, qtxt))
-            continue
-        para_buf.append(s)
-
-    flush_para()
-    if not candidates:
-        return None
-    candidates.sort(key=lambda item: item[0])
-    return _truncate_one_line(candidates[0][1], max_len=92)
-
-
-def _inspect_repo_description(
+def _fetch_readme_and_contents(
     username: str,
     repo_name: str,
     headers: dict[str, str],
-) -> tuple[str, str]:
-    """Inspect README or top-level files for a factual description. Returns (description, source)."""
-    # Try README first
+) -> tuple[str, list[str]]:
+    """Fetch decoded README.md text and top-level file/dir names for a repository."""
+    md_text = ""
+    top_names: list[str] = []
     try:
         resp = requests.get(
             f"{REST_BASE}/repos/{username}/{repo_name}/readme",
@@ -223,13 +201,9 @@ def _inspect_repo_description(
             content_b64 = resp.json().get("content", "")
             if content_b64:
                 md_text = base64.b64decode(content_b64).decode("utf-8", errors="replace")
-                summary = _extract_readme_summary(md_text, repo_name)
-                if summary:
-                    return summary, "readme"
     except requests.RequestException:
         pass
 
-    # Fallback: inspect top-level files
     try:
         resp = requests.get(
             f"{REST_BASE}/repos/{username}/{repo_name}/contents",
@@ -237,14 +211,267 @@ def _inspect_repo_description(
             timeout=15,
         )
         if resp.status_code == 200 and isinstance(resp.json(), list):
-            names = [item.get("name", "") for item in resp.json() if item.get("name")]
-            meaningful = [n for n in names if not n.startswith(".")][:4]
-            if meaningful:
-                return _truncate_one_line(f"Includes {', '.join(meaningful)}."), "contents"
+            top_names = [item.get("name", "") for item in resp.json() if item.get("name")]
     except requests.RequestException:
         pass
 
-    return "No description provided.", "none"
+    return md_text, top_names
+
+
+STOP_SECTIONS = (
+    "quick start",
+    "prerequisites",
+    "setup",
+    "installation",
+    "getting started",
+    "running",
+    "testing",
+    "unit tests",
+    "roadmap",
+    "limitations",
+    "security",
+    "authors",
+    "license",
+    "ai agent",
+    "multi-business",
+    "external apis",
+    "technology stack",
+)
+
+
+def _extract_factual_summary(
+    md_text: str,
+    top_names: list[str],
+    repo_name: str,
+    raw_description: str,
+) -> str:
+    """Build a concise, factual summary grounded in the overview of repository README or structure."""
+    if md_text:
+        lines = md_text.splitlines()
+        in_code = False
+        current_section = ""
+        candidates: list[tuple[int, int, str]] = []
+        para_buf: list[str] = []
+        intro_bullets: list[str] = []
+
+        preferred_sections = (
+            "executive summary",
+            "overview",
+            "solution",
+            "architecture",
+            "about",
+            "summary",
+            "description",
+        )
+        tech_terms = (
+            "mcp", "fastapi", "langgraph", "c++", "rust", "react", "typescript",
+            "express", "ocr", "xsd", "sqlite", "websocket", "sandbox", "api", "leet",
+        )
+
+        def flush_para(line_idx: int) -> None:
+            if not para_buf:
+                return
+            raw = " ".join(para_buf)
+            para_buf.clear()
+            cleaned = _clean_markdown_line(raw)
+            if len(cleaned) < 50:
+                return
+            low = cleaned.lower()
+            if (
+                low.startswith("table of contents")
+                or low.startswith("built for ")
+                or low.startswith("phase ")
+                or low.startswith("see architecture")
+                or low.startswith("this repository contains")
+                or low.startswith("the frontend node_modules")
+                or "status: not production-verified" in low
+                or low.startswith("requirements:")
+                or low.endswith(":")
+            ):
+                return
+            sents = re.split(r"(?<=[.!?])\s+", cleaned)
+            summary = sents[0]
+            if len(summary) < 55:
+                return
+            prio = 3
+            if repo_name.lower() in summary.lower() and any(t in summary.lower() for t in tech_terms):
+                prio = 0
+            elif any(t in summary.lower() for t in tech_terms) and current_section in ("", *preferred_sections):
+                prio = 1
+            elif repo_name.lower() in summary.lower() and "roadmap" not in low:
+                prio = 1
+            elif any(sec in current_section for sec in preferred_sections):
+                prio = 2
+            elif current_section == "":
+                prio = 2
+            candidates.append((prio, line_idx, summary))
+
+        for line_idx, line in enumerate(lines):
+            s = line.strip()
+            if s.startswith("```"):
+                flush_para(line_idx)
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            if not s or s.startswith("---") or s.startswith("==="):
+                flush_para(line_idx)
+                continue
+            if s.startswith("#"):
+                flush_para(line_idx)
+                if s.startswith("##"):
+                    current_section = _clean_markdown_line(s.lstrip("#")).lower()
+                    if any(stop in current_section for stop in STOP_SECTIONS):
+                        break
+                else:
+                    current_section = ""
+                continue
+            if s.startswith("[![") or s.startswith("![") or s.startswith("<") or s.startswith("|"):
+                flush_para(line_idx)
+                continue
+            if s.startswith(">"):
+                flush_para(line_idx)
+                continue
+            if current_section in ("", "overview", "architecture", "system architecture", "executive summary", "solution"):
+                m_num = re.match(r"^\d+\.\s+(.+)$", s)
+                m_comp = re.match(r"^-\s+(`[^`]+`\s*[-—:].+)$", s)
+                if m_num or m_comp:
+                    flush_para(line_idx)
+                    raw_b = (m_num or m_comp).group(1)
+                    btxt = _clean_markdown_line(raw_b).rstrip(";.")
+                    if len(btxt) >= 12 and "http" not in btxt.lower():
+                        intro_bullets.append(btxt)
+                    continue
+                if s.startswith("- ") and ":" in s and any(t in s.lower() for t in tech_terms):
+                    flush_para(line_idx)
+                    btxt = _clean_markdown_line(s[2:]).rstrip(";.")
+                    if ":" in btxt:
+                        btxt = btxt.split(":", 1)[1].strip()
+                    if len(btxt) >= 40:
+                        candidates.append((1, line_idx, btxt if btxt.endswith(".") else btxt + "."))
+                    continue
+            if s.startswith("- ") or s.startswith("* ") or re.match(r"^\d+\.\s", s):
+                flush_para(line_idx)
+                continue
+            para_buf.append(s)
+
+        flush_para(len(lines))
+
+        if intro_bullets and len(intro_bullets) >= 2:
+            items: list[str] = []
+            for idx_b, b in enumerate(intro_bullets[:5]):
+                # Compact long parenthetical examples inside multi-step bullet summaries
+                b_compact = re.sub(r"\s*\([^)]{18,}\)", "", b).strip()
+                b_clean = re.sub(
+                    r"^([A-Za-z0-9_.-]+)/\s*-\s*",
+                    lambda m: f"{m.group(1).capitalize()}: ",
+                    b_compact,
+                )
+                if idx_b == 0 and len(b_clean) > 1:
+                    b_clean = b_clean[0].upper() + b_clean[1:]
+                elif idx_b > 0 and len(b_clean) > 1 and not b_clean.startswith(("NetCHB", "C++", "Rust", "React", "Backend", "Frontend")):
+                    b_clean = b_clean[0].lower() + b_clean[1:]
+                items.append(b_clean)
+            if len(items) == 2 and all(":" in it for it in items):
+                # e.g. MarketXray two-component summary -> clean single sentence
+                comp_parts = [it.split(":", 1)[1].strip() for it in items]
+                joined = f"Combines a {comp_parts[0]} with a {comp_parts[1]}."
+            else:
+                joined = "; ".join(items) + "."
+            return _truncate_sentence(joined, max_len=380)
+
+        if candidates:
+            candidates.sort(key=lambda item: (item[0], item[1]))
+            best = re.sub(r"\s*\([^)]{24,}\)", "", candidates[0][2]).strip()
+            return _truncate_sentence(best, max_len=380)
+
+    if raw_description:
+        return _truncate_sentence(raw_description, max_len=215)
+
+    meaningful = [n for n in top_names if not n.startswith(".")][:5]
+    if meaningful:
+        return _truncate_sentence(f"Repository containing {', '.join(meaningful)}.", max_len=215)
+    return "No description provided."
+
+
+def _extract_technologies(
+    repo: dict[str, Any],
+    md_text: str,
+) -> list[str]:
+    """Extract verified primary technologies from GitHub languages and README overview text."""
+    techs: list[str] = []
+    # Restrict README keyword scan to before setup/prerequisites boilerplate so test/Node notes don't pollute tags
+    overview_end = len(md_text)
+    for marker in ("## Quick start", "## Prerequisites", "## Setup", "## Installation"):
+        idx = md_text.find(marker)
+        if idx != -1:
+            overview_end = min(overview_end, idx)
+    md_low = md_text[:overview_end].lower()
+
+    for label, pat in KNOWN_TECH_PATTERNS:
+        if re.search(pat, md_low, flags=re.IGNORECASE):
+            if label not in techs:
+                techs.append(label)
+
+    # Supplement with top GitHub language bytes (excluding generic markup/shell noise unless primary)
+    edges = (repo.get("languages") or {}).get("edges", [])
+    total_lang_bytes = sum(int(e["size"]) for e in edges) or 1
+    for edge in edges:
+        lname = edge["node"]["name"]
+        frac = int(edge["size"]) / total_lang_bytes
+        if lname in ("CSS", "HTML", "PowerShell", "Shell", "Makefile") and len(techs) >= 2:
+            continue
+        if lname == "C++" and any(t.startswith("C++") for t in techs):
+            continue
+        if lname not in techs and (frac >= 0.08 or not techs):
+            techs.append(lname)
+
+    return techs[:5]
+
+
+def _substance_score(
+    repo: dict[str, Any],
+    md_text: str,
+    top_names: list[str],
+) -> tuple[float, bool]:
+    """Score a public non-fork repository by technical substance rather than stars alone."""
+    name_low = repo["name"].lower()
+    if name_low in COURSEWORK_OR_META_REPOS:
+        return (-100.0, False)
+
+    score = 0.0
+    md_low = md_text.lower()
+
+    # Signal from verified systems/backend/agentic/engineering architecture in README
+    signal_hits = sum(1 for kw in SYSTEM_ENGINEERING_SIGNALS if kw in md_low)
+    score += signal_hits * 8.0
+
+    # Language diversity (excluding HTML/CSS static bundle inflation)
+    edges = (repo.get("languages") or {}).get("edges", [])
+    code_langs = [
+        e["node"]["name"]
+        for e in edges
+        if e["node"]["name"] not in ("HTML", "CSS", "Jupyter Notebook") and int(e["size"]) >= 5000
+    ]
+    score += len(code_langs) * 10.0
+
+    # Presence of backend/src/tests structure
+    lower_names = {n.lower() for n in top_names}
+    for folder in ("backend", "frontend", "src", "tests", "services", "agents"):
+        if folder in lower_names:
+            score += 6.0
+
+    # README depth (well-documented engineering repos)
+    if len(md_text) > 800:
+        score += 8.0
+    elif len(md_text) > 200:
+        score += 4.0
+
+    # Modest bonus for stars/forks without letting a coursework fork repo dominate
+    score += min(10.0, int(repo.get("stargazerCount", 0)) * 2.0)
+    score += min(6.0, int(repo.get("forkCount", 0)) * 0.2)
+
+    return (score, True)
 
 
 def _fetch_via_graphql(username: str, token: str) -> dict[str, Any]:
@@ -400,7 +627,7 @@ def _fetch_via_rest(username: str, headers: dict[str, str]) -> dict[str, Any]:
             "followers": int(user_resp.get("followers", 0)),
             "all_public_repos": max(int(user_resp.get("public_repos", 0)), all_public_count),
             "own_public_repos": len(own_repos),
-            "contributions": None,  # Not available cleanly over public REST for 365 days
+            "contributions": None,
         },
         "repos": repos,
     }
@@ -423,7 +650,6 @@ def _build_cumulative_forks_30d(
             except ValueError:
                 pass
 
-    # If there are forks in repo metadata but we couldn't retrieve timestamps, mark unavailable
     if expected_total_forks > 0 and len(all_dates) == 0:
         return [], False, "Fork creation timestamps unavailable."
 
@@ -480,7 +706,7 @@ def _update_history(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool = False) -> dict[str, Any]:
-    """Fetch GitHub data, resolve missing repo descriptions, update snapshots, and save JSON."""
+    """Fetch GitHub data, select substantive projects, update snapshots, and save JSON."""
     if use_cache and GITHUB_STATS_PATH.is_file():
         with GITHUB_STATS_PATH.open("r", encoding="utf-8") as fh:
             return json.load(fh)
@@ -488,7 +714,6 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
     token, auth_source = _get_token()
     headers = _headers(token)
 
-    raw_bundle: dict[str, Any]
     if token:
         try:
             raw_bundle = _fetch_via_graphql(username, token)
@@ -500,25 +725,25 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
     user_meta = raw_bundle["user_meta"]
     repos = raw_bundle["repos"]
 
-    # Sort own public non-fork repos: stars desc, forks desc, updatedAt desc
-    def sort_key(r: dict[str, Any]) -> tuple[int, int, float]:
+    # Exclude profile README repo itself from project showcase candidates
+    project_candidates = [r for r in repos if r["name"].lower() != username.lower()]
+
+    scored_projects: list[tuple[float, float, dict[str, Any], str, list[str]]] = []
+    for r in project_candidates:
+        md_text, top_names = _fetch_readme_and_contents(username, r["name"], headers)
+        score, _ = _substance_score(r, md_text, top_names)
         ts = 0.0
         if r.get("updatedAt"):
             ts = datetime.fromisoformat(r["updatedAt"].replace("Z", "+00:00")).timestamp()
-        return (int(r.get("stargazerCount", 0)), int(r.get("forkCount", 0)), ts)
+        scored_projects.append((score, ts, r, md_text, top_names))
 
-    sorted_repos = sorted(repos, key=sort_key, reverse=True)
+    scored_projects.sort(key=lambda item: (item[0], item[1]), reverse=True)
 
-    # Build top 4 featured repositories, inspecting README/files if description is missing
     featured_repos: list[dict[str, Any]] = []
-    for r in sorted_repos[:4]:
+    for score, _, r, md_text, top_names in scored_projects[:4]:
         raw_desc = (r.get("description") or "").strip()
-        if raw_desc:
-            desc = _truncate_one_line(raw_desc, max_len=92)
-            desc_source = "github_description"
-        else:
-            desc, desc_source = _inspect_repo_description(username, r["name"], headers)
-
+        summary = _extract_factual_summary(md_text, top_names, r["name"], raw_desc)
+        techs = _extract_technologies(r, md_text)
         lang_name = (r.get("primaryLanguage") or {}).get("name") or "Unknown"
         updated_iso = r.get("updatedAt") or ""
         updated_short = updated_iso[:10] if len(updated_iso) >= 10 else "Unknown"
@@ -526,13 +751,14 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
         featured_repos.append({
             "name": r["name"],
             "url": r["url"],
-            "description": desc,
-            "description_source": desc_source,
+            "description": summary,
+            "technologies": techs,
             "language": lang_name,
             "stars": int(r.get("stargazerCount", 0)),
             "forks": int(r.get("forkCount", 0)),
             "updated_at": updated_iso,
             "updated_date": updated_short,
+            "substance_score": round(score, 1),
         })
 
     # Aggregate language bytes across all own public non-fork repos
@@ -548,7 +774,6 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
         reverse=True,
     )
 
-    # Stars distribution across own public non-fork repos
     star_repos = sorted(
         [
             {"name": r["name"], "stars": int(r.get("stargazerCount", 0))}
@@ -565,7 +790,6 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
     now_utc = datetime.now(timezone.utc)
     today_date = now_utc.date()
 
-    # Daily contributions (last 30 days)
     contrib_cal = user_meta.get("contributions")
     if contrib_cal and contrib_cal.get("weeks"):
         all_days: list[dict[str, Any]] = []
@@ -573,7 +797,6 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
             for d in wk.get("contributionDays", []):
                 all_days.append({"date": d["date"], "count": int(d["contributionCount"])})
         all_days.sort(key=lambda x: x["date"])
-        # Filter up to today and take last 30 days
         valid_days = [d for d in all_days if d["date"] <= today_date.isoformat()]
         daily_contrib_30d = valid_days[-30:] if len(valid_days) >= 30 else valid_days
         contrib_last_year: int | None = int(contrib_cal.get("totalContributions", 0))
@@ -591,6 +814,17 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
 
     cum_forks_30d, forks_available, forks_note = _build_cumulative_forks_30d(repos, today_date)
 
+    # Sort all_own_public_repos consistently
+    sorted_all = sorted(
+        repos,
+        key=lambda r: (
+            int(r.get("stargazerCount", 0)),
+            int(r.get("forkCount", 0)),
+            r.get("updatedAt") or "",
+        ),
+        reverse=True,
+    )
+
     snapshot: dict[str, Any] = {
         "username": username,
         "fetched_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -604,7 +838,6 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
             "contributions_last_year": contrib_last_year,
             "public_repos_total": int(user_meta["all_public_repos"]),
             "own_public_repos": int(user_meta["own_public_repos"]),
-            "scope_note": "Stars, forks & languages cover own public non-fork repos; Public Repos shows total public (own non-fork count in sublabel).",
         },
         "featured_repos": featured_repos,
         "all_own_public_repos": [
@@ -615,7 +848,7 @@ def fetch_and_save_github_data(username: str = "milindbathla", use_cache: bool =
                 "updated_at": r.get("updatedAt"),
                 "language": (r.get("primaryLanguage") or {}).get("name") or "Unknown",
             }
-            for r in sorted_repos
+            for r in sorted_all
         ],
         "charts": {
             "daily_contributions_30d": {
@@ -656,10 +889,14 @@ if __name__ == "__main__":
                 "api_mode": data["api_mode"],
                 "stats": data["stats"],
                 "featured_repos": [
-                    {"name": r["name"], "language": r["language"], "forks": r["forks"], "description": r["description"]}
+                    {
+                        "name": r["name"],
+                        "technologies": r["technologies"],
+                        "substance_score": r["substance_score"],
+                        "description": r["description"],
+                    }
                     for r in data["featured_repos"]
                 ],
-                "top_languages": data["charts"]["languages_by_bytes"][:5],
                 "history_snapshots_count": data["history_snapshots_count"],
             },
             indent=2,

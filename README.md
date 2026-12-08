@@ -1,35 +1,31 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="Milind Bathla — Mechanical Engineering Undergraduate, IIT Kanpur" />
+</p>
 
-<img src="assets/hero.svg" width="100%" alt="Milind Bathla — Software Developer &amp; Agentic AI Enthusiast animated hero card" />
+## About
 
-<br />
+I'm a Mechanical Engineering undergraduate at IIT Kanpur interested in software engineering, agentic AI and system design.
 
-<img src="assets/divider.svg" width="100%" alt="" />
+## Featured Projects
 
-<img src="assets/header-about.svg" width="100%" alt="About Me and Featured Projects section header" />
+- **[LeetForge](https://github.com/milindbathla/LeetForge)** — `C++17 · TypeScript · Python · FastAPI · LangGraph`
+  LeetForge is an agentic AI-powered algorithmic problem-solving platform designed to retrieve LeetCode problems, generate both brute-force and optimized C++17 solutions, validate them against evidence-based test cases through an isolated execution environment, attempt self-repair upon failure, and present clear complexity and verification diagnostics.
 
-<img src="assets/about.svg" width="100%" alt="Personalised developer ID card for Milind Bathla and featured public GitHub repositories" />
+- **[Vendo](https://github.com/milindbathla/Vendo)** — `Python · FastAPI · FastMCP · MCP · SSE`
+  Vendo is an autonomous operating and decision-making system designed for Indian micro, small, and medium businesses.
 
-<br />
+- **[SEFER-SWE-ASSIGNMENT](https://github.com/milindbathla/SEFER-SWE-ASSIGNMENT)** — `TypeScript · React · Express · WASM OCR · XSD`
+  Accepts shipment documents; extracts the relevant values with evidence from text-layer PDFs and, by local OCR, from scanned PDFs; reconciles the documents and flags missing, conflicting and uncertain values; generates NetCHB entry XML using only elements from NetCHB's published schema; validates it locally and shows missing information and next steps.
 
-<img src="assets/divider.svg" width="100%" alt="" />
+- **[MarketXray](https://github.com/milindbathla/MarketXray)** — `Rust · TypeScript · React · C++`
+  Combines a React + TypeScript + Vite dashboard with a C++ analytics engine and Rust shared-memory ingestor.
 
-<img src="assets/header-stats.svg" width="100%" alt="GitHub Statistics and Analytics section header" />
+## GitHub Activity
 
-<img src="assets/stats.svg" width="100%" alt="GitHub statistics dashboard, 30-day activity charts, language bytes, and star distribution for @milindbathla" />
+<p align="center">
+  <img src="assets/stats.svg" width="100%" alt="GitHub contribution activity, repository counts, and language distribution for @milindbathla" />
+</p>
 
-<br />
+## Contact
 
-<img src="assets/divider.svg" width="100%" alt="" />
-
-<img src="assets/header-connect.svg" width="100%" alt="Connect With Me section header" />
-
-[![GitHub — @milindbathla](assets/badge-github.svg)](https://github.com/milindbathla)
-[![LinkedIn — Milind Bathla](assets/badge-linkedin.svg)](https://www.linkedin.com/in/milind-bathla-613045398/)
-[![Email — milindbathla25@iitk.ac.in](assets/badge-email.svg)](mailto:milindbathla25@iitk.ac.in)
-
-<br /><br />
-
-<img src="assets/footer.svg" width="100%" alt="Milind Bathla profile footer — Turning Ideas into Intelligent Systems" />
-
-</div>
+[GitHub](https://github.com/milindbathla) · [LinkedIn](https://www.linkedin.com/in/milind-bathla-613045398/) · [milindbathla25@iitk.ac.in](mailto:milindbathla25@iitk.ac.in)
