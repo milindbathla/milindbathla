@@ -361,8 +361,44 @@ def validate_visuals(report: ValidationReport, run_stress: bool = False) -> None
                 page,
                 ASSETS_DIR / "hero.svg",
                 "hero",
-                [("before_0s", 50), ("during_1.6s", 1600), ("after_9s", 9000)],
+                [
+                    ("t0_0s", 0),
+                    ("t1_0s", 1000),
+                    ("t1_8s", 1800),
+                    ("t2_5s", 2500),
+                    ("t2_9s", 2900),
+                    ("t3_45s", 3450),
+                    ("t4_0s", 4000),
+                    ("t4_8s", 4800),
+                    ("after_7s", 7000),
+                ],
             )
+
+            # Record real-time WebM video through all stages (0-7s+)
+            video_ctx = browser.new_context(
+                viewport={"width": 1020, "height": 470},
+                record_video_dir=str(SCREENSHOTS_DIR),
+                record_video_size={"width": 1020, "height": 470},
+            )
+            vpage = video_ctx.new_page()
+            vpage.goto((ASSETS_DIR / "hero.svg").resolve().as_uri(), wait_until="load")
+            for _ in range(32):
+                cur_ms = vpage.evaluate(
+                    "() => { const el = document.querySelector('.portrait-detail'); return (el && el.getAnimations()[0]) ? (el.getAnimations()[0].currentTime || 0) : 0; }"
+                )
+                if cur_ms >= 7200:
+                    break
+                vpage.wait_for_timeout(350)
+            vpage.wait_for_timeout(400)
+            video_obj = vpage.video
+            video_ctx.close()
+            if video_obj is not None:
+                raw_vid = Path(video_obj.path())
+                target_vid = SCREENSHOTS_DIR / "hero_morph.webm"
+                if target_vid.exists():
+                    target_vid.unlink()
+                raw_vid.rename(target_vid)
+            report.check((SCREENSHOTS_DIR / "hero_morph.webm").is_file(), "Hero animation WebM recorded")
             boxes = hero_metrics.get("hero_text_boxes", [])
             no_portrait_overlap = all(
                 b["right"] <= 532.0 and b["left"] >= 0.0 and b["bottom"] <= HERO_HEIGHT for b in boxes
@@ -390,9 +426,9 @@ def validate_visuals(report: ValidationReport, run_stress: bool = False) -> None
             page_desk = browser.new_page(viewport={"width": 1280, "height": 900})
             page_desk.goto(preview_url, wait_until="load")
             page_desk.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page_desk.wait_for_timeout(3200)
+            page_desk.wait_for_timeout(4800)
             page_desk.evaluate("window.scrollTo(0, 0)")
-            page_desk.wait_for_timeout(800)
+            page_desk.wait_for_timeout(3200)
             desk_overflow = page_desk.evaluate("() => document.documentElement.scrollWidth > window.innerWidth")
             page_desk.screenshot(path=str(SCREENSHOTS_DIR / "preview_desktop.png"), full_page=True)
             report.check(not desk_overflow, "Desktop preview has zero horizontal overflow")
